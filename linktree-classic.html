@@ -147,9 +147,7 @@
   }
 
   .card-menu {
-    color: #6B7280;
-    padding: 4px;
-    flex: none;
+    display: none;
   }
 
   .page-footer {
@@ -163,6 +161,17 @@
   .page-footer span {
     font-weight: 700;
     color: var(--text-main);
+  }
+
+  .dkv-logo-bottom {
+    width: 60px;
+    opacity: 0.2;
+    margin-top: 40px;
+    transition: opacity 0.3s;
+  }
+
+  .dkv-logo-bottom:hover {
+    opacity: 0.5;
   }
 </style>
 </head>
@@ -195,9 +204,6 @@ Audiovisual com identidade e propósito.
       <div class="card-content">
         <p class="card-title">Entre em contato - Whatsapp</p>
       </div>
-      <div class="card-menu">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="18" r="2"/></svg>
-      </div>
     </a>
 
     <!-- Instagram -->
@@ -207,9 +213,6 @@ Audiovisual com identidade e propósito.
       </div>
       <div class="card-content">
         <p class="card-title">Siga no Instagram</p>
-      </div>
-      <div class="card-menu">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="18" r="2"/></svg>
       </div>
     </a>
 
@@ -223,9 +226,6 @@ Audiovisual com identidade e propósito.
       <div class="card-content">
         <p class="card-title">Assista no TikTok</p>
       </div>
-      <div class="card-menu">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="18" r="2"/></svg>
-      </div>
     </a>
 
     <!-- YouTube -->
@@ -236,15 +236,13 @@ Audiovisual com identidade e propósito.
       <div class="card-content">
         <p class="card-title">Canal do YouTube</p>
       </div>
-      <div class="card-menu">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="18" r="2"/></svg>
-      </div>
     </a>
 
   </main>
 
   <footer class="page-footer">
-    <p>Linktree Style by <span>DKV Studio</span></p>
+    <img src="DKV-logo.jpg" class="dkv-logo-bottom" alt="DKV Logo">
+    <p>DKV Studio</p>
   </footer>
 
 </div>
