@@ -62,7 +62,7 @@
     margin: 0 auto;
     padding-left: max(24px, env(safe-area-inset-left, 0px));
     padding-right: max(24px, env(safe-area-inset-right, 0px));
-    padding-block: 80px 100px;
+    padding-block: 100px 120px;
     position: relative;
     z-index: 1;
   }
@@ -75,9 +75,22 @@
 
   .logo-wrapper {
     position: relative;
-    width: 130px;
-    height: 130px;
+    width: 160px;
+    height: 160px;
     margin: 0 auto 28px;
+  }
+
+  .logo-wrapper::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120%;
+    height: 120%;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    backdrop-filter: blur(2px);
   }
 
   .logo-img {
@@ -85,9 +98,9 @@
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
-    border: 1px solid var(--accent);
-    padding: 6px;
-    background: var(--bg);
+    border: none;
+    padding: 0;
+    background: transparent;
     box-shadow: 0 0 30px rgba(0,0,0,0.5);
   }
 
@@ -200,15 +213,20 @@
 
   /* Social Footer */
   footer {
-    margin-top: 80px;
+    margin-top: 140px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
     text-align: center;
   }
 
   .social-icons {
     display: flex;
     justify-content: center;
-    gap: 32px;
-    margin-bottom: 24px;
+    gap: 40px;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 16px 0;
+    border-radius: 8px;
   }
 
   .social-icons a {
@@ -223,9 +241,10 @@
 
   .legal {
     font-size: 10px;
-    color: #444;
+    color: #555;
     letter-spacing: 0.2em;
     font-weight: 600;
+    padding-top: 16px;
   }
 
   /* Reveal Animation */
