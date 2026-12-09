@@ -1,307 +1,215 @@
-﻿<title>DKV Studio – Audiovisual</title>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    /* Design Plan: Cinematic Dark mode, high contrast, technical elegance */
-    --bg: #0A0A0A;
-    --surface: rgba(20, 20, 20, 0.7);
-    --fg: #F5F5F5;
-    --muted: #AAAAAA;
-    --accent: #FFFFFF;
-    --border: rgba(255, 255, 255, 0.1);
-    --border-hover: rgba(255, 255, 255, 0.3);
-  }
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <title>DKV Studio – Audiovisual</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A0A0A;
+      --surface: rgba(20, 20, 20, 0.75);
+      --fg: #F5F5F5;
+      --muted: #AAAAAA;
+      --accent: #FFFFFF;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-hover: rgba(255, 255, 255, 0.3);
+    }
 
-  * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
 
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: 'Inter', system-ui, sans-serif;
-    line-height: 1.5;
-    overflow-x: hidden;
-  }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
 
-  /* Video Background */
-  .video-bg {
-    position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    z-index: -1;
-    overflow: hidden;
-    background: var(--bg);
-  }
-  .video-bg video {
-    position: absolute;
-    top: 50%; left: 50%;
-    min-width: 100%; min-height: 100%;
-    width: auto; height: auto;
-    transform: translate(-50%, -50%);
-    opacity: 0.35; /* Ambient feel */
-    filter: grayscale(100%) contrast(1.1) brightness(0.7); /* Cinematic look */
-    object-fit: cover;
-  }
-  .video-bg::after {
-    content: "";
-    position: absolute; inset: 0;
-    background: linear-gradient(to bottom,
-      rgba(10, 10, 10, 0.7) 0%,
-      transparent 20%,
-      transparent 80%,
-      rgba(10, 10, 10, 0.9) 100%
-    );
-  }
+    .container {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+    }
 
-  .container {
-    max-width: 480px;
-    margin: 0 auto;
-    padding-left: max(24px, env(safe-area-inset-left, 0px));
-    padding-right: max(24px, env(safe-area-inset-right, 0px));
-    padding-block: 100px 120px;
-    position: relative;
-    z-index: 1;
-  }
+    /* Profile Header */
+    .profile {
+      text-align: center;
+      margin-bottom: 40px;
+    }
 
-  /* Profile Header */
-  .profile {
-    text-align: center;
-    margin-bottom: 56px;
-  }
+    .logo-wrapper {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.05));
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
 
-  .logo-wrapper {
-    position: relative;
-    width: 140px;
-    height: 140px;
-    margin: 0 auto 28px;
-  }
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
 
-  .logo-wrapper::before {
-    display: none;
-  }
+    h1 {
+      font-family: 'Syncopate', sans-serif;
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      margin: 0 0 10px;
+      font-weight: 700;
+    }
 
-  .logo-img {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-    border: none;
-    padding: 0;
-    background: transparent;
-    box-shadow: 0 0 30px rgba(0,0,0,0.5);
-  }
+    .bio {
+      font-size: 13.5px;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 300px;
+      margin: 0 auto;
+      letter-spacing: 0.02em;
+    }
 
-  h1 {
-    font-family: 'Syncopate', sans-serif;
-    font-size: 20px;
-    text-transform: uppercase;
-    letter-spacing: 0.4em;
-    margin: 0 0 12px;
-    font-weight: 700;
-  }
+    /* Links Section */
+    .links-section {
+      display: grid;
+      gap: 14px;
+    }
 
-  .bio {
-    font-size: 14px;
-    color: var(--muted);
-    font-weight: 300;
-    max-width: 300px;
-    margin: 0 auto;
-    text-wrap: balance;
-    letter-spacing: 0.02em;
-  }
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--fg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
 
-  /* Photography Highlight */
-  .photo-highlight {
-    margin-bottom: 48px;
-    padding: 20px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    text-align: center;
-  }
-  .photo-highlight .label {
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: var(--accent);
-    margin-bottom: 12px;
-    display: block;
-    opacity: 0.7;
-  }
-  .photo-highlight .stat {
-    font-family: 'Syncopate', sans-serif;
-    font-size: 12px;
-    margin-bottom: 4px;
-  }
+    .link-card:hover {
+      background: var(--accent);
+      color: var(--bg);
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
 
-  /* Links Grid */
-  .links-section {
-    display: grid;
-    gap: 14px;
-  }
+    .link-card span {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
 
-  .section-title {
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: var(--muted);
-    margin: 32px 0 16px 4px;
-    font-weight: 600;
-  }
+    .link-card svg {
+      width: 16px;
+      height: 16px;
+      opacity: 0.5;
+      transition: transform 0.3s ease, opacity 0.3s;
+    }
 
-  .link-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 20px 24px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    text-decoration: none;
-    color: var(--fg);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  }
+    .link-card:hover svg {
+      opacity: 1;
+      transform: translateX(4px);
+    }
 
-  .link-card:hover {
-    background: var(--accent);
-    color: var(--bg);
-    transform: scale(1.02);
-    border-color: var(--accent);
-    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
-  }
+    .cta-primary {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
 
-  .link-card span {
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-  }
+    .cta-primary:hover {
+      background: #e0e0e0;
+      color: #000;
+    }
 
-  .link-card svg {
-    width: 18px;
-    height: 18px;
-    opacity: 0.4;
-    transition: transform 0.3s ease, opacity 0.3s;
-  }
+    /* Footer */
+    footer {
+      margin-top: 48px;
+      text-align: center;
+    }
 
-  .link-card:hover svg {
-    opacity: 1;
-    transform: translateX(6px);
-  }
+    .legal {
+      font-size: 10px;
+      color: #666;
+      letter-spacing: 0.25em;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
 
-  .cta-primary {
-    background: var(--fg);
-    color: var(--bg);
-    border-color: var(--fg);
-  }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-  /* Social Footer */
-  footer {
-    margin-top: 140px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-    text-align: center;
-  }
+    .reveal {
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body>
 
-  .social-icons {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    margin-bottom: 20px;
-    background: rgba(255, 255, 255, 0.05);
-    padding: 16px 0;
-    border-radius: 8px;
-  }
+  <div class="container">
+    <header class="profile reveal">
+      <div class="logo-wrapper">
+        <img src="DKV img.jpeg" alt="DKV Studio" class="logo-img">
+      </div>
+      <h1>DKV STUDIO</h1>
+      <p class="bio">Produção audiovisual com identidade e propósito.</p>
+    </header>
 
-  .social-icons a {
-    color: var(--muted);
-    transition: all 0.3s ease;
-  }
+    <main class="links-section">
+      <div class="reveal" style="animation-delay: 0.1s">
+        <a href="https://wa.me/message/Z4QUV7THFJJG1" class="link-card cta-primary" target="_blank">
+          <span>CONVERSE COM A GENTE</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
 
-  .social-icons a:hover {
-    color: var(--accent);
-    transform: translateY(-2px);
-  }
+      <div class="reveal" style="animation-delay: 0.2s">
+        <a href="#" class="link-card" target="_blank">
+          <span>NOSSO PORTFÓLIO</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
 
-  .legal {
-    font-size: 10px;
-    color: #555;
-    letter-spacing: 0.2em;
-    font-weight: 600;
-    padding-top: 16px;
-  }
+      <div class="reveal" style="animation-delay: 0.25s">
+        <a href="#" class="link-card" target="_blank">
+          <span>MÍDIA KIT 2024</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
 
-  /* Reveal Animation */
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+      <div class="reveal" style="animation-delay: 0.3s">
+        <a href="#" class="link-card" target="_blank">
+          <span>EQUIPAMENTOS</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </main>
 
-  .reveal {
-    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    opacity: 0;
-  }
-</style>
+    <footer class="reveal" style="animation-delay: 0.4s">
+      <p class="legal">DKV STUDIO © 2026</p>
+    </footer>
+  </div>
 
-<div class="video-bg">
-  <video autoplay muted loop playsinline id="bg-video">
-    <source src="video-background.mp4" type="video/mp4">
-  </video>
-</div>
-
-<div class="container">
-  <header class="profile reveal" style="animation-delay: 0.1s">
-    <div class="logo-wrapper">
-      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/7QCEUGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAGgcAigAYgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/bAIQABQYGCwgLCwsLCw0LCwsNDg4NDQ4ODw0ODg4NDxAQEBEREBAQEA8TEhMPEBETFBQTERMWFhYTFhUVFhkWGRYWEgEFBQUKBwoICQkICwgKCAsKCgkJCgoMCQoJCgkMDQsKCwsKCw0MCwsICwsMDAwNDQwMDQoLCg0MDQ0MExQTExOc/8IAEQgAlgCWAwEiAAIRAQMRAf/EAH4AAQEAAgMBAQAAAAAAAAAAAAAHAQQDBQYCCBAAAQIDAwgFCAoDAAAAAAAAAQACAwQREiExBRATIDJBUWFQkaHR4RRCUnBxgcHwBhUiIzAzQGBi8ZKxshEBAAEDAwMDBQEBAAAAAAAAAREAITFBUWFxgZGhsfAQIMHR4XDx/9oADAMBAAIAAwAAAAGpBgAAAAAAABLalLSpAAAAAAAAAS2pS0qQAAAAAAAAEtqUtKkA0Oqxn0efC6xQ2jvZwcEexmz5ktZYyMmPDzfGf0Bnz/ZZxvS2pS0qQOHh5PnGeHzm32JKa75LwrPN99z47C3ffx0GXt/F8XgTpansd6b/AD/HNn5S2pS0qQNfV3tTGdfr9zUZ8nqUjtCCdl3fqGI7ZfHeoPJ+q7rlZ+9rHJn5AS2pS0qQAAAAAAAAEtqUtKkAAAAAAAABLalLSpAAAAAAAAAS2pS0qKXGailwqKXCopcKilwqKXCopcKilwqKXCoy4P/aAAgBAQABBQL1DucU6M5OmYiblB7VBjNihPeGCayxELpCLNzJz5RyjoV9aTRMsIkOHCi6TUICsNK0ENTOT7oMw6A5kdr2Ts46Ocn5O8oLgGiFFzT89YTr1k+QbKi+oFNR6hqdDipURQ3KUlaUnOmWdPygcJWbdLPa9sdj1EnXWXqRkdCg5scMaGjUeg+yjMgKJOryl4flKRuyblHyd2U5DRrJ+UDKvitERr1JydhfbtgU1iKowqoytV5DVQpVkPNHyAHukpN0BkT6PguyfIvlUJVofHg6UNFB6if/2gAIAQMAAT8B/X0VNWmtjnAR1qquYnoz/9oACAECAAE/Af3J/9oACAEBAAY/AvURitpX/aHUqt/rMXONAF92bDfYKlVMUthjF1G9Qu1LDNvefR8VQPJJ/iO5F0Z9t1KnC7lcjdShpjXniNXBbIVYf+Pcqj3jitILxT3/ANrg0YD53q078sH3nkrIFGjAKh92awza3nh4riStJFpb/wCfFVBBYR1ezjVXXaws1tbqL70gu5fHdVaRmPnDjzXFh2h8RzWnhXtN5p/vvVoXjzhxCD2GoPz15qedxzaR+3w9HxXAtNzgeog+zuKAGA18Fc3rVut/zctMxtAb3t9HmrLvynY/x5960sO+G7hur8Fxhu2h8RzWkZeDfmtv2tw4eK3Fhw5d9exXa+KxW12LCp4nMS19gHzaVp2ow3P0jNwphx34I2YlkbhStO1FultsO6lKHlerXZwVK0peEBjT1Ff/2gAIAQEBAT8h/wAHNhouPQUbHoP1S+PQl2T9VK6TU1WyfQ+BpVptabFzkZGOhipkC3L3XOD0o+sJUesP24aa1BPCAFVaJylEECEwgS7vi1RFckWHAIsJCe32awo09pSzJRKzHVPVvxWi7D6Nuu21TlZTYmzJGzari+Ll39mlSSxCQbvsN3xuABFgLAFSutq346/SGr8O3xHWiuCUdVX3WpDBmVsXQ5avY1ome4AtFGGqcZHShEAGwQen2sHrUQ9YTWY0tqjll0FQkLbjo2c779alt/hTZ64q3U8PLTxs0e9ZQttH9xo/ioQw78jsNT6bDtg8eOaud1oxHMJITDoZjtjBTKFCSmJNuvKRNw3stCB0PuDKRa1L6VCa26/BUFc9KcNqa8E3KfZvtnoubSzMnRxs1znJclORpJz02xtV6Sjo/gepbaDCBsNTc/P0nAuVv+OnWiCmAwss3n0NGNaHAEssEXcvX75/xK/5P9p1PH+qQk7ge2hSTUldSeEGFttqFG2SN2GUranSdbsw2mE0CguCfkKWdTvVqemhb/MUApJSG+Lkk53HUauQwBLdYMvP+Ff/2gAIAQMAAT8Q6AV5gKojXYb8z2IXriotQK7pAf/aAAgBAgABPxDoCuauev4JKH4NOjP/2gAIAQEBAT8Q/wAHkbHYrQX4bVlQrWH1xD0R5VHdONbxE+jk+k4ATWD3VwBdbFaDdf8AhOuolrcsVb5L93qaCAJWNXL15+ppQ2Ozx4WV1qibJj0AFQzT9D6i8nqJ4QQLq5fbGwyjf66G8VJ4TFxp2Thi8x5qZAvKYdZc5M1nfswluthq1d6u5MkTHDvofpWv0stj5k9HLuS0q8ouSoRoBegAPnmjJ+Z6ns36/TLTsWOO747IaQACV/lHmtGRS+bV4LniwrqLKFhsQpoWCJgRTdsAu/ZgV8LgqIC5PaTHWoZpQ2bfMCOuaxXmyGnt/JyyKBB8PYeHA01Gx+O6DWIyf4PlJq4I46MDUW/hThksla/k6nmNHq9y+AwEosZVXyq1l7Oie8SKfsFArLwJ7ujFMIV4F5gPtwKNEgzaKUm7SWPEB7nmmUeKHwTwDW+aFhrHeIHj9CkiX0oL/hUCLUIrj+w3oUwKD5L+k1Uv2xrx/kM95+mFCf5A86PlYX9lzGwZUmwVICWQgJWq3dfuhRMVxHxzSbNRq5Hc9aDIzi3dHsE80ARBEREkRsiNkTJVyWgzs6h4dFGItLPb30VcZq9taTjszS2M1cEMWdMZsr8sorznvU/g7NIugElBBsEsUQBgDWqETswk1USu/wDhX//Z" alt="DKV Studio" class="logo-img">
-    </div>
-    <h1>DKV STUDIO</h1>
-    <p class="bio">Produção audiovisual com identidade e propósito.</p>
-  </header>
-
-  <section class="photo-highlight reveal" style="animation-delay: 0.2s">
-    <span class="label">Expertise</span>
-    <p class="stat">FOTOGRAFIA & VÍDEO</p>
-    <p class="bio" style="font-size: 12px">Capturando a essência de cada momento com olhar técnico e artístico.</p>
-  </section>
-
-  <main class="links-section">
-    <div class="reveal" style="animation-delay: 0.3s">
-      <p class="section-title">Contato</p>
-      <a href="https://wa.me/message/Z4QUV7THFJJG1" class="link-card cta-primary" target="_blank">
-        <span>CONVERSE COM A GENTE</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </div>
-
-    <div class="reveal" style="animation-delay: 0.4s">
-      <p class="section-title">Showcase</p>
-      <a href="#" class="link-card" target="_blank">
-        <span>NOSSO PORTFÓLIO</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a href="#" class="link-card" style="margin-top: 14px" target="_blank">
-        <span>MÍDIA KIT 2024</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </div>
-
-    <div class="reveal" style="animation-delay: 0.5s">
-      <p class="section-title">Extras</p>
-      <a href="#" class="link-card" target="_blank">
-        <span>EQUIPAMENTOS</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </div>
-  </main>
-
-  <footer class="reveal" style="animation-delay: 0.6s">
-    <p class="legal" style="font-size: 11px; letter-spacing: 0.3em;">DKV STUDIO © 2026</p>
-  </footer>
-</div>
+</body>
+</html>
